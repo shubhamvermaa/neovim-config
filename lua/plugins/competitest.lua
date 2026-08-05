@@ -16,6 +16,14 @@ return {
       local_config_file_name = ".competitest.json",
       floating_border = "rounded",
       floating_border_highlight = "FloatBorder",
+      runner_ui = {
+        interface = "split",
+      },
+      split_ui = {
+        position = "right",
+        relative_to_editor = true,
+        total_width = 0.35,
+      },
       picker_ui = {
         width = 0.6,
         height = 0.6,
