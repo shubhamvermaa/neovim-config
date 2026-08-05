@@ -1,6 +1,6 @@
 return {
   {
-    "xeluxee/competitest.nvim",
+    "shubhamvermaa/competitest.nvim",
     dependencies = { "muniftanjim/nui.nvim" },
     cmd = { "CompetiTest" },
     keys = {
