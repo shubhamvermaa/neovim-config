@@ -1,6 +1,50 @@
 {
     "include": {
-        "prefix": "in",
+    "prefix": "in",
+    "body": [
+        "#include \"bits/stdc++.h\"",
+        "using namespace std;",
+        "const int M = 1e9 + 7;",
+        "#define int long long",
+        "int T;",
+        "//----------------------------debug-------------------------------",
+        "template<class A, class B> ostream& operator<<(ostream& os, const pair<A, B>& p) { return os << '{' << p.first << ',' << p.second << '}'; }",
+        "// A Container is any data type that has .begin() and .end() functions, but it must not be a std::string",
+        "template<class T> concept Container = requires(T t) { t.begin(); t.end(); } && !same_as<T, string>;",
+        "template<Container T> ostream& operator<<(ostream& os, const T& v) { os << \"[ \"; for (const auto& x : v) os << x << ' '; return os << \"]\"; }",
+        "template<class T> ostream& operator<<(ostream& os, queue<T> q) { os << \"[ \"; while (q.size()) os << q.front() << ' ', q.pop(); return os << \"]\"; }",
+        "template<class T, class C, class L> ostream& operator<<(ostream& os, priority_queue<T, C, L> pq) { os << \"[ \"; while (pq.size()) os << pq.top() << ' ', pq.pop(); return os << \"]\"; }",
+        "void Debug(ostream& os, const char* n) { os << ')' << endl; }",
+        "template<typename H, typename... R> void Debug(ostream& os, const char* n, H h, R... r) {",
+        "    const char* c = strchr(n, ',');",
+        "    if (!c) os.write(n, strlen(n)) << \" = \" << h << ')' << endl;",
+        "    else os.write(n, c - n) << \" = \" << h << \", \", Debug(os, c + 1, r...);",
+        "}",
+        "#define DEV(x...) { cerr << '('; Debug(cerr, #x, x); }",
+        "#define dev(x...) { cout << '('; Debug(cout, #x, x); }",
+        "#define print(x) cout << #x << \" = \" << (x) << endl",
+        "template<class T> void _print(string n, T v) { cout << n << \" = \" << v << endl; }",
+        "template<class T> void vout(T& v) { for (auto& it : v) cout << it << ' '; cout << endl; }",
+        "void printgraph(vector<int> adj[], int n) { for (int i = 0; i < n; i++) dev(i, adj[i]); }",
+        "//----------------------------------------------------------------",
+        "",
+        "void solve() {",
+        "    $0",
+        "}",
+        "",
+        "signed main() {",
+        "    ios_base::sync_with_stdio(false); cin.tie(NULL); cout.tie(NULL);",
+        "    int t = 1;",
+        "    cin >> t;$1",
+        "    for(T = 1; T <= t; T++) {",
+        "        solve();",
+        "    }",
+        "}"
+    ],
+    "description": "include"
+    },
+    "legacy_include": {
+        "prefix": "legacy_in",
         "body": [
             "#include \"bits/stdc++.h\"",
             "using namespace std;",
@@ -50,7 +94,7 @@
             "    }",
             "}"
         ],
-        "description": "include"
+        "description": "legacy_include"
     },
     "main": {
         "prefix": "hacker",

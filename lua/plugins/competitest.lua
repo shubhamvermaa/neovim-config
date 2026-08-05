@@ -13,16 +13,29 @@ return {
       { "<leader>tu", "<cmd>CompetiTest show_ui<cr>", desc = "Show Test UI" },
     },
     opts = {
+      save_current_file = true,
       local_config_file_name = ".competitest.json",
       floating_border = "rounded",
       floating_border_highlight = "FloatBorder",
       runner_ui = {
         interface = "split",
+        viewer = {
+          open_when_compilation_fails = false,
+        },
       },
       split_ui = {
         position = "right",
         relative_to_editor = true,
         total_width = 0.35,
+        vertical_layout = {
+          { 1, "si" },
+          { 2, {
+            { 1, "so" },
+            { 1, "eo" },
+          } },
+          { 1, "se" },
+          { 1, "tc" },
+        },
       },
       picker_ui = {
         width = 0.6,
@@ -47,7 +60,7 @@ return {
       },
       compile_directory = ".",
       compile_command = {
-        cpp = { exec = "g++", args = { "-std=c++20", "$(FNAME)", "-o", "$(FNOEXT)" } },
+        cpp = { exec = "g++", args = { "-std=c++20", "-O0", "-pipe", "-I.", "-B/home/shubham/.local/bin", "$(FNAME)", "-o", "$(FNOEXT)" } },
       },
       run_command = {
         cpp = { exec = "./$(FNOEXT)" },

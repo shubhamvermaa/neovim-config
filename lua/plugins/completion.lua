@@ -8,14 +8,12 @@ return {
           enabled = false,
         },
       },
-      snippets = {
-        friendly_snippets = false,
-      },
       sources = {
         default = { "snippets" },
         providers = {
           snippets = {
             opts = {
+              friendly_snippets = false,
               search_paths = {
                 vim.fn.stdpath("config") .. "/snippets",
               },
