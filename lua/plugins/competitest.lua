@@ -29,13 +29,13 @@ return {
         relative_to_editor = true,
         total_width = 0.35,
         vertical_layout = {
+          { 1, "tc" },
           { 1, "si" },
           { 2, {
             { 1, "so" },
             { 1, "eo" },
           } },
           { 1, "se" },
-          { 1, "tc" },
         },
       },
       picker_ui = {
@@ -66,9 +66,7 @@ return {
       run_command = {
         cpp = { exec = "./$(FNOEXT)" },
       },
-      template_file = {
-        cpp = "/home/shubham/Documents/Codeforces/A.cpp",
-      },
+      template_file = false,
       received_files_extension = "cpp",
       received_problems_path = function(task, file_extension)
         local name = task.name:gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
