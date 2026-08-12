@@ -105,6 +105,8 @@ vim.api.nvim_create_autocmd("InsertLeave", {
       if indent > 0 then
         local indent_str = indent_to_string(indent)
         vim.api.nvim_set_current_line(indent_str)
+        local target_col = math.max(0, #indent_str - 1)
+        vim.api.nvim_win_set_cursor(0, { lnum, target_col })
       end
     end
   end,

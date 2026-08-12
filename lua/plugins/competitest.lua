@@ -69,13 +69,13 @@ return {
       template_file = false,
       received_files_extension = "cpp",
       received_problems_path = function(task, file_extension)
-        local name = task.name:gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
+        local name = task.name:gsub("[%(%)]", ""):gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
         return string.format("%s/%s.%s", vim.fn.getcwd(), name, file_extension)
       end,
       received_problems_prompt_path = false,
       received_contests_directory = "$(CWD)",
       received_contests_problems_path = function(task, file_extension)
-        local name = task.name:gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
+        local name = task.name:gsub("[%(%)]", ""):gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
         return string.format("%s.%s", name, file_extension)
       end,
       received_contests_prompt_directory = false,
