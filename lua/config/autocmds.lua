@@ -97,6 +97,16 @@ vim.api.nvim_create_autocmd("InsertLeave", {
   callback = function()
     check_and_restore_whitespace()
     whitespace_lines = {}
+
+    local lnum = vim.api.nvim_win_get_cursor(0)[1]
+    local line = vim.api.nvim_get_current_line()
+    if line == "" or line:match("^%s+$") then
+      local indent = get_line_indent(lnum)
+      if indent > 0 then
+        local indent_str = indent_to_string(indent)
+        vim.api.nvim_set_current_line(indent_str)
+      end
+    end
   end,
 })
 
@@ -107,17 +117,26 @@ vim.api.nvim_create_autocmd("InsertEnter", {
     local line = vim.api.nvim_get_current_line()
     local lnum = vim.api.nvim_win_get_cursor(0)[1]
 
-    if line:match("^%s+$") then
-      vim.api.nvim_win_set_cursor(0, { lnum, #line })
-    elseif line == "" then
+    if line == "" then
       local indent = get_line_indent(lnum)
       if indent > 0 then
         local indent_str = indent_to_string(indent)
         vim.api.nvim_set_current_line(indent_str)
-        vim.api.nvim_win_set_cursor(0, { lnum, #indent_str })
+        vim.schedule(function()
+          if vim.api.nvim_buf_is_valid(0) and vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
+            vim.api.nvim_win_set_cursor(0, { lnum, #indent_str })
+          end
+        end)
       end
+    elseif line:match("^%s+$") then
+      vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(0) and vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
+          vim.api.nvim_win_set_cursor(0, { lnum, #line })
+        end
+      end)
     end
   end,
 })
+
 
 
