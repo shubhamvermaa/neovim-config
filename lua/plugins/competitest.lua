@@ -66,7 +66,9 @@ return {
       run_command = {
         cpp = { exec = "./$(FNOEXT)" },
       },
-      template_file = false,
+      template_file = {
+        cpp = "/home/shubham/.config/nvim/templates/template.cpp",
+      },
       received_files_extension = "cpp",
       received_problems_path = function(task, file_extension)
         local name = task.name:gsub("[%(%)]", ""):gsub("[%s%.%-%/\\]+", "_"):gsub("_+", "_"):gsub("^_+", ""):gsub("_+$", "")
