@@ -59,6 +59,7 @@ return {
           cancel = "q",
         },
       },
+      testcases_directory = ".testcases",
       compile_directory = ".",
       compile_command = {
         cpp = { exec = "g++", args = { "-std=c++20", "-O0", "-pipe", "-I.", "-B/home/shubham/.local/bin", "$(FNAME)", "-o", "$(FNOEXT)" } },
