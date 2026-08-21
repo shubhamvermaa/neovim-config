@@ -21,7 +21,9 @@ return {
       runner_ui = {
         interface = "split",
         viewer = {
-          open_when_compilation_fails = false,
+          open_when_compilation_fails = true,
+          width = 0.8,
+          height = 0.8,
         },
       },
       split_ui = {
