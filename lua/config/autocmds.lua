@@ -140,5 +140,14 @@ vim.api.nvim_create_autocmd("InsertEnter", {
   end,
 })
 
+-- Permanently disable auto-inserting comment leader on newline (<Enter> or o/O)
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("DisableAutoComment", { clear = true }),
+  pattern = "*",
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+  end,
+})
+
 
 
