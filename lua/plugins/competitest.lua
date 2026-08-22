@@ -22,8 +22,8 @@ return {
         interface = "split",
         viewer = {
           open_when_compilation_fails = true,
-          width = 0.8,
-          height = 0.8,
+          width = 0.85,
+          height = 0.85,
         },
       },
       split_ui = {
