@@ -40,3 +40,10 @@ vim.paste = (function(overridden)
     return res
   end
 end)(vim.paste)
+
+-- Enable two-finger horizontal trackpad/mouse scrolling across Normal, Visual, and Insert modes
+local hor_step = 3
+vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelLeft>", "<Cmd>normal! " .. hor_step .. "zh<CR>", { desc = "Scroll left", silent = true })
+vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelRight>", "<Cmd>normal! " .. hor_step .. "zl<CR>", { desc = "Scroll right", silent = true })
+vim.keymap.set({ "n", "v", "i" }, "<S-ScrollWheelUp>", "<Cmd>normal! " .. hor_step .. "zh<CR>", { desc = "Scroll left", silent = true })
+vim.keymap.set({ "n", "v", "i" }, "<S-ScrollWheelDown>", "<Cmd>normal! " .. hor_step .. "zl<CR>", { desc = "Scroll right", silent = true })

@@ -12,3 +12,8 @@ vim.g.neovide_font_ligatures = false
 -- Disable auto-commenting next line on Enter or o/O
 vim.opt.formatoptions:remove({ "c", "r", "o" })
 
+-- Smooth horizontal scrolling
+vim.opt.sidescroll = 1
+vim.opt.sidescrolloff = 8
+vim.opt.mousescroll = "ver:3,hor:3"
+
