@@ -13,9 +13,10 @@ vim.g.neovide_font_ligatures = false
 vim.opt.formatoptions:remove({ "c", "r", "o" })
 
 -- Smooth horizontal scrolling
+vim.opt.wrap = false
 vim.opt.sidescroll = 1
 vim.opt.sidescrolloff = 8
-vim.opt.mousescroll = "ver:3,hor:3"
+vim.opt.mousescroll = "ver:3,hor:6"
 
 -- Always show bufferline at the top even with a single file
 vim.opt.showtabline = 2

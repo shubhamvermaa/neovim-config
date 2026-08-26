@@ -41,9 +41,30 @@ vim.paste = (function(overridden)
   end
 end)(vim.paste)
 
--- Enable two-finger horizontal trackpad/mouse scrolling across Normal, Visual, and Insert modes
-local hor_step = 3
-vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelLeft>", "<Cmd>normal! " .. hor_step .. "zh<CR>", { desc = "Scroll left", silent = true })
-vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelRight>", "<Cmd>normal! " .. hor_step .. "zl<CR>", { desc = "Scroll right", silent = true })
-vim.keymap.set({ "n", "v", "i" }, "<S-ScrollWheelUp>", "<Cmd>normal! " .. hor_step .. "zh<CR>", { desc = "Scroll left", silent = true })
-vim.keymap.set({ "n", "v", "i" }, "<S-ScrollWheelDown>", "<Cmd>normal! " .. hor_step .. "zl<CR>", { desc = "Scroll right", silent = true })
+-- Enable two-finger horizontal trackpad/mouse scrolling across Normal, Visual, Insert, and Terminal modes
+local function scroll_horizontal(direction)
+  return function()
+    local mousepos = vim.fn.getmousepos()
+    local winid = (mousepos and mousepos.winid > 0) and mousepos.winid or vim.api.nvim_get_current_win()
+    if winid and vim.api.nvim_win_is_valid(winid) then
+      vim.api.nvim_win_call(winid, function()
+        if not vim.wo.wrap then
+          local step = 5
+          local cmd = (direction == "right") and (step .. "zl") or (step .. "zh")
+          vim.cmd("normal! " .. cmd)
+        end
+      end)
+    end
+  end
+end
+
+for _, mode in ipairs({ "n", "v", "i", "t" }) do
+  vim.keymap.set(mode, "<ScrollWheelLeft>", scroll_horizontal("left"), { desc = "Scroll left", silent = true })
+  vim.keymap.set(mode, "<ScrollWheelRight>", scroll_horizontal("right"), { desc = "Scroll right", silent = true })
+  vim.keymap.set(mode, "<S-ScrollWheelUp>", scroll_horizontal("left"), { desc = "Scroll left", silent = true })
+  vim.keymap.set(mode, "<S-ScrollWheelDown>", scroll_horizontal("right"), { desc = "Scroll right", silent = true })
+  vim.keymap.set(mode, "<A-ScrollWheelUp>", scroll_horizontal("left"), { desc = "Scroll left", silent = true })
+  vim.keymap.set(mode, "<A-ScrollWheelDown>", scroll_horizontal("right"), { desc = "Scroll right", silent = true })
+  vim.keymap.set(mode, "<M-ScrollWheelUp>", scroll_horizontal("left"), { desc = "Scroll left", silent = true })
+  vim.keymap.set(mode, "<M-ScrollWheelDown>", scroll_horizontal("right"), { desc = "Scroll right", silent = true })
+end
