@@ -17,3 +17,6 @@ vim.opt.sidescroll = 1
 vim.opt.sidescrolloff = 8
 vim.opt.mousescroll = "ver:3,hor:3"
 
+-- Always show bufferline at the top even with a single file
+vim.opt.showtabline = 2
+
