@@ -1,6 +1,7 @@
 return {
   {
     "shubhamvermaa/competitest.nvim",
+    dir = vim.fn.expand("~/Documents/competitest.nvim"),
     dependencies = { "muniftanjim/nui.nvim" },
     cmd = { "CompetiTest" },
     keys = {
@@ -11,6 +12,7 @@ return {
       { "<leader>te", "<cmd>CompetiTest edit_testcase<cr>", desc = "Edit Test Case" },
       { "<leader>td", "<cmd>CompetiTest delete_testcase<cr>", desc = "Delete Test Case" },
       { "<leader>tu", "<cmd>CompetiTest show_ui<cr>", desc = "Show Test UI" },
+      { "<leader>tb", "<cmd>CompetiTest toggle_ui<cr>", desc = "Toggle CompetiTest Panel" },
       { "<leader>ts", "<cmd>CompetiTest submit<cr>", desc = "Submit Solution via CPH Submit" },
     },
     opts = {
